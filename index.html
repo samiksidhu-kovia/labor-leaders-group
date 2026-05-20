@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Labor Leaders Demo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Force and maintain the browser tab title
+      document.title = 'Labor Leaders Demo';
+      const observer = new MutationObserver(() => {
+        if (document.title !== 'Labor Leaders Demo') {
+          document.title = 'Labor Leaders Demo';
+        }
+      });
+      observer.observe(document.head, { childList: true, subtree: true });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
